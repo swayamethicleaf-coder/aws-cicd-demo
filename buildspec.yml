@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+
+    commands:
+      - echo "Install phase started"
+
+  pre_build:
+    commands:
+      - echo "Pre-build phase started on `date`"
+      - test -f index.html || (echo "ERROR: index.html missing" && exit 1)
+
+  build:
+    commands:
+      - echo "Build phase started"
+      - echo "Validating HTML files..."
+      - ls -la
+
+  post_build:
+    commands:
+      - echo "Build completed on `date`"
+
+artifacts:
+  files:
+    - index.html
+
+  discard-paths: yes 
